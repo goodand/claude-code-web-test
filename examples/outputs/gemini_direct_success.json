@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.0.0",
+  "pipeline_run_id": "run_20260714_162500",
+  "created_at": "2026-07-14T16:56:46+09:00",
+  "input": {
+    "source_file": "news_data_clean.json",
+    "source_format": "json",
+    "csv_to_json_tool": "csvkit-tool",
+    "encoding": "utf-8",
+    "row_count": 1
+  },
+  "articles": [
+    {
+      "article_id": "article_03",
+      "title": "2024년 수출, 6838억달러로 ‘역대 최대’ 경신",
+      "published_date": "2025-01-01",
+      "url": "https://www.chosun.com/economy/industry-company/2025/01/01/2UPTGREAPRAWRG4XUBRMLONSKY",
+      "publisher": null,
+      "section": "economy",
+      "raw_text": "2026년 4월 20일(월) 신문구독 | English | 日本語 | 中文 24 조선경제 오피니언 정치 사회 국제 건강 스포츠 문화·연예 콘텐츠판 땅집고 BEMIL 군사세계 헬스조선 IT조선 조선에듀 어린이조선일보 산&트래블 이코노미조선 신문은 선생님 THE BOUTIQUE 행복플러스 주간조선 여성조선 월간조선 민학수 올댓골프 Topclass Life&Learning English 日本語 中文 검색 2026년 4월 20일(월) 신문구독 | English | 日本語 | 中文 24 신문구독 | English | 日本語 | 中文 조선경제 오피니언 정치 사회 국제 건강 스포츠 문화·연예 콘텐츠판 땅집고 BEMIL 군사세계 헬스조선 IT조선 조선에듀 어린이조선일보 산&트래블 이코노미조선 신문은 선생님 THE BOUTIQUE 행복플러스 주간조선 여성조선 월간조선 민학수 올댓골프 Topclass Life&Learning 콘텐츠판 땅집고 BEMIL 군사세계 헬스조선 IT조선 조선에듀 어린이조선일보 산&트래블 이코노미조선 신문은 선생님 THE BOUTIQUE 행복플러스 주간조선 여성조선 월간조선 민학수 올댓골프 Topclass Life&Learning 땅집고 BEMIL 군사세계 헬스조선 IT조선 조선에듀 어린이조선일보 산&트래블 이코노미조선 신문은 선생님 THE BOUTIQUE 행복플러스 주간조선 여성조선 월간조선 민학수 올댓골프 Topclass Life&Learning 조선경제 산업·재계 2024년 수출, 6838억달러로 '역대 최대' 경신 서유근 기자 입력 2025.01.01. 09:04 업데이트 2025.01.01. 12:17 24 한국의 2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일 산업통상자원부가 밝혔다. 이전 최대 실적은 2022년 기록한 6836억달러인데, 이를 2년 만에 근소하게 경신한 것이다. 이에 따라 2024년 1~9월 기준(WTO)으로 전 세계 수출순위도 2023년 8위에서 두 단계 상승한 6위를 달성했으며, 상위 10대 수출국 중 가장 높은 수출증가율(+9.6%)을 기록했다. 무역수지는 전년 대비 621억 달러 개선된 518억 달러의 흑자를 기록했다. 2022년 당시 수출액은 역대 최대를 기록하면서도 472억달러 적자를 냈던 것과 다른 결과다. 2024년에는 에너지 수입이 감소하면서 전체 수입이 전년 대비 1.6% 감소한 덕에 무역수지가 개선됐다. 이에 2018년(697억 달러 흑자) 이후 최대 흑자를 기록하게 됐다. 지난해 유가가 하향 안정화된 가운데 반도체 등 IT 품목, 선박·자동차 등 주력 품목과 바이오헬스·농수산식품·화장품 등 소비재 품목이 고르게 호조를 보이면서 역대 최대 수출 실적과 무역수지 흑자를 동시에 기록했다. ◇반도체, 자동차가 이끌고 바이오, 농수산, 화장품 등도 고르게 증가 품목별로는 최대 수출품목인 반도체가 43.9% 증가한 1419억 달러를 기록, 2023년 11월 이후 14개월 연속 증가 흐름을 이어가면서 기존 최대 실적인 2022년 1292억 달러를 2년 만에 경신했다. 특히 지난 4분기에는 범용 메모리 가격하락에도 불구하고, DDR5·HBM 등 고부가 품목을 중심으로 수출이 확대되면서 올해 전체적으로 분기별 수출이 우상향했다. 자동차 수출은 하반기 주요 완성차·부품업계 파업 등에 따른 일부 생산 차질 영향으로 전년도와 보합세인 708억 달러(-0.1%)를 기록하였으며, 2년 연속 700억 달러 이상의 호실적을 이어갔다. 선박 수출은 2021년 높은 선가로 수주한 LNG 운반선, 대형 컨테이너선 등 고부가 선박이 본격 수출되면서 두 자릿수(18%) 증가한 256억 달러를 기록했다. 석유화학 수출은 480억 달러로, 하반기 유가 하락에 따른 수출단가 하락에도 불구하고 수출물량이 확대되면서 5% 증가했다. 바이오헬스 수출은 바이오시밀러 등 의약품을 중심으로 전년 대비 13.1% 증가한 151억 달러를 기록했으며, 전 세계적으로 K푸드, K뷰티 선호가 확대되면서 농수산식품 수출은 117억 달러(7.6%), 화장품 수출(102억 달러, +20.6%)은 처음으로 100억 달러를 돌파하면서 역대 최대 수출실적을 경신했다. ◇12월 수출 6.6% 늘어난 614억달러...수출 증가율 5개월 만에 반등 한편 이날 동시에 발표된 지난 12월 수출액은 614억달러로 전년 동월 대비 6.6% 증가했다. 15개월 연속 플러스 흐름을 이어간 것이다. 특히 감소 추세를 보이던 수출 증가율이 5개월 만에 반등에 성공했다. 전년 대비 월간 수출 증가율은 8월(11%), 9월(7.5%), 10월(4.6%), 11월(1.4%)로 계속 감소 중이었으나, 12월에 6.6%로 반등에 성공한 것이다. 12월 수출도 한국의 최대 수출 품목인 반도체가 31.5% 증가한 145억 달러를 기록하며 호실적을 이끌었다.",
+      "numeric_claim_candidates": [
+        {
+          "claim_id": "article_03_claim_01",
+          "claim_original": "한국의 2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일 산업통상자원부가 밝혔다.",
+          "claim_sentence_index": 2,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [
+            {
+              "raw": "2024년",
+              "normalized_value": 2024,
+              "unit": "year",
+              "scale": null,
+              "role": "period_value"
+            },
+            {
+              "raw": "6838억 달러",
+              "normalized_value": 683800000000,
+              "unit": "USD",
+              "scale": 100000000,
+              "role": "main_value"
+            },
+            {
+              "raw": "1일",
+              "normalized_value": 1,
+              "unit": "day",
+              "scale": null,
+              "role": "context"
+            }
+          ],
+          "gate_logs": [
+            {
+              "gate_id": "G010",
+              "gate_name": "수치 포함 여부",
+              "decision": "pass",
+              "reason_code": "NUMBERS_PRESENT",
+              "reason_detail": "주장 원문에 '2024년', '6838억 달러', '1일' 등 검증 가능한 수치 표현이 포함되어 있습니다.",
+              "evidence_span": "2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일",
+              "confidence": 1.0,
+              "normalized_patch": null
+            },
+            {
+              "gate_id": "G020",
+              "gate_name": "주장성 여부",
+              "decision": "pass",
+              "reason_code": "FACTUAL_CLAIM",
+              "reason_detail": "문장이 한국의 2024년 수출 실적에 대한 구체적인 수치 주장을 포함하고 있으며, 기사 메타데이터나 단순 정보가 아닌 사실 검증의 대상이 됩니다.",
+              "evidence_span": "한국의 2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고",
+              "confidence": 1.0,
+              "normalized_patch": null
+            },
+            {
+              "gate_id": "G030",
+              "gate_name": "수치 정규화 가능 여부",
+              "decision": "pass",
+              "reason_code": "NUMBERS_NORMALIZABLE",
+              "reason_detail": "주장 내 '2024년', '6838억 달러', '1일'의 수치와 단위가 명확하여 기계 판독 가능한 형태로 정규화할 수 있습니다.",
+              "evidence_span": "2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일",
+              "confidence": 1.0,
+              "normalized_patch": {
+                "extracted_numbers": [
+                  {
+                    "raw": "2024년",
+                    "normalized_value": 2024,
+                    "unit": "year",
+                    "scale": null,
+                    "role": "period_value"
+                  },
+                  {
+                    "raw": "6838억 달러",
+                    "normalized_value": 683800000000,
+                    "unit": "USD",
+                    "scale": 100000000,
+                    "role": "main_value"
+                  },
+                  {
+                    "raw": "1일",
+                    "normalized_value": 1,
+                    "unit": "day",
+                    "scale": null,
+                    "role": "context"
+                  }
+                ]
+              }
+            },
+            {
+              "gate_id": "G040",
+              "gate_name": "통계 정보 여부",
+              "decision": "pass",
+              "reason_code": "STATISTICAL_INDICATOR",
+              "reason_detail": "한국의 연간 수출액은 집계 대상(한국), 지표(수출액), 기간(2024년)이 명확하며, 반복 측정 및 공식 기관(산업통상자원부)의 발표를 통해 대조 가능한 통계 지표이다.",
+              "evidence_span": "한국의 2024년 수출이 6838억 달러를 기록해",
+              "confidence": 1.0,
+              "normalized_patch": {
+                "extracted_numbers": [
+                  {
+                    "raw": "2024년",
+                    "normalized_value": 2024,
+                    "unit": "year",
+                    "scale": null,
+                    "role": "period_value"
+                  },
+                  {
+                    "raw": "6838억 달러",
+                    "normalized_value": 683800000000,
+                    "unit": "USD",
+                    "scale": 100000000,
+                    "role": "main_value"
+                  },
+                  {
+                    "raw": "1일",
+                    "normalized_value": 1,
+                    "unit": "day",
+                    "scale": null,
+                    "role": "context"
+                  }
+                ]
+              }
+            },
+            {
+              "gate_id": "G050",
+              "gate_name": "국내 범위 여부",
+              "decision": "pass",
+              "reason_code": "DOMESTIC_SCOPE_CONFIRMED",
+              "reason_detail": "주장이 '한국의 2024년 수출'을 명시하여 대한민국에 대한 통계임을 명확히 하고 있으며, 출처 또한 국내 기관인 산업통상자원부이므로 국내 범위에 해당합니다.",
+              "evidence_span": "한국의 2024년 수출",
+              "confidence": 1.0,
+              "normalized_patch": null
+            },
+            {
+              "gate_id": "G060",
+              "gate_name": "국내 통계 출처 매핑 가능 여부",
+              "decision": "pass",
+              "reason_code": "DOMESTIC_SOURCE_MAPPABLE",
+              "reason_detail": "주장에서 명시된 '산업통상자원부'는 국내 공식 통계 출처이며, '수출' 관련 통계는 해당 부처에서 정기적으로 발표하는 '수출입 동향' 등의 데이터셋과 매핑 가능하다.",
+              "evidence_span": "산업통상자원부가 밝혔다",
+              "confidence": 1.0,
+              "normalized_patch": null
+            },
+            {
+              "gate_id": "G070",
+              "gate_name": "기간·지역·지표 완전성",
+              "decision": "pass",
+              "reason_code": "COMPLETE_STATISTICAL_CONTEXT",
+              "reason_detail": "주장에 통계 조회를 위한 기간('2024년'), 지역/범위('한국'), 지표('수출'), 값('6838억 달러')이 모두 명확하게 제시되어 있어 공식 자료 조회 조건을 구성하기에 충분합니다.",
+              "evidence_span": "한국의 2024년 수출이 6838억 달러를 기록해",
+              "confidence": 1.0,
+              "normalized_patch": null
+            },
+            {
+              "gate_id": "G080",
+              "gate_name": "비교 기준 검증 가능 여부",
+              "decision": "pass",
+              "reason_code": "COMPARISON_CRITERIA_VERIFIABLE",
+              "reason_detail": "주장에 '역대 최대실적'이라는 비교 표현이 명확하게 제시되어 있으며, 비교 대상(수출), 기준 기간(역대), 지표(실적)가 구체적으로 명시되어 있어 검증 가능한 형태로 구조화할 수 있습니다.",
+              "evidence_span": "역대 최대실적",
+              "confidence": 1.0,
+              "normalized_patch": null
+            },
+            {
+              "gate_id": "G090",
+              "gate_name": "최종 schema 고정 가능 여부",
+              "decision": "pass",
+              "reason_code": "SCHEMA_FIXABLE",
+              "reason_detail": "주장의 필수 필드인 entity('한국'), metric('수출'), value('6838억 달러'), time('2024년'), region('한국'), classification('역대 최대실적'), source_context('산업통상자원부')가 모두 명확하게 식별되어 main_claim JSON schema로 안정적으로 변환할 수 있습니다.",
+              "evidence_span": "한국의 2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일 산업통상자원부가 밝혔다.",
+              "confidence": 1.0,
+              "normalized_patch": null
+            }
+          ],
+          "final_status": "passed",
+          "failed_gate": null,
+          "failed_reason_code": null,
+
+
+
+
+
+
+
+
+          "main_claim": {
+            "claim_id": "article_03_claim_01",
+            "article_id": "article_03",
+            "claim_original": "한국의 2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일 산업통상자원부가 밝혔다.",
+            "entity": {
+              "raw": "한국",
+              "normalized": "대한민국",
+              "entity_type": "country",
+              "entity_code": "KOR"
+            },
+            "metric": {
+              "raw": "수출",
+              "normalized": "수출액",
+              "metric_code": null,
+              "metric_type": "amount"
+            },
+            "value": {
+              "raw": "6838억 달러",
+              "normalized_value": 683800000000,
+              "unit": "USD",
+              "scale": 100000000,
+              "precision": null
+            },
+            "time": {
+              "raw": "2024년",
+              "normalized_period": "2024",
+              "period_type": "year",
+              "comparison_basis": "annual"
+            },
+            "region": {
+              "raw": "한국",
+              "normalized": "대한민국",
+              "region_code": "KOR",
+              "region_level": "country"
+            },
+            "comparison": {
+              "has_comparison": true,
+              "comparison_type": "historical_max",
+              "comparison_value": null,
+              "comparison_unit": null,
+              "comparison_period": "역대",
+              "comparison_original": "역대 최대실적"
+            },
+            "classification": {
+              "claim_time_type": "current_or_past_event",
+              "measurement_type": "statistical_aggregate",
+              "verification_scope": "domestic_official_statistics"
+            },
+            "source_context": {
+              "domain": "경제",
+              "subdomain": "무역",
+              "expected_source_type": "government_statistics",
+              "candidate_sources": [
+                {
+                  "source_name": "산업통상자원부",
+                  "dataset_name": "수출입 동향",
+                  "api_or_url_hint": null,
+                  "priority": 1
+                }
+              ]
+            },
+            "verification_policy": {
+              "tolerance_type": "absolute_error",
+              "tolerance_value": 50000000,
+              "tolerance_unit": "USD",
+              "reason": "원문 '억 달러' 단위에 따른 반올림 오차 허용"
+            },
+            "verification_result": {
+              "status": "not_started",
+              "matched_value": null,
+              "matched_unit": null,
+              "difference": null,
+              "within_tolerance": null,
+              "verdict": null,
+              "source_used": null
+            }
+          }
+        },
+
+
+
+
+
+        {
+          "claim_id": "article_03_claim_02",
+          "claim_original": "이전 최대 실적은 2022년 기록한 6836억달러인데, 이를 2년 만에 근소하게 경신한 것이다.",
+          "claim_sentence_index": 3,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_03",
+          "claim_original": "2024년 1~9월 기준(WTO)으로 전 세계 수출순위도 2023년 8위에서 두 단계 상승한 6위를 달성했으며, 상위 10대 수출국 중 가장 높은 수출증가율(+9.6%)을 기록했다.",
+          "claim_sentence_index": 4,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_04",
+          "claim_original": "무역수지는 전년 대비 621억 달러 개선된 518억 달러의 흑자를 기록했다.",
+          "claim_sentence_index": 5,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_05",
+          "claim_original": "품목별로는 최대 수출품목인 반도체가 43.9% 증가한 1419억 달러를 기록했다.",
+          "claim_sentence_index": 10,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_06",
+          "claim_original": "이날 발표된 지난 12월 수출액은 614억달러로 전년 동월 대비 6.6% 증가했다.",
+          "claim_sentence_index": 16,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        }
+      ]
+    }
+  ]
+}

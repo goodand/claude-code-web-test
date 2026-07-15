@@ -1,0 +1,849 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/news-numeric-claim-agent.schema.json",
+  "title": "News Numeric Claim Agent Output Schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pipeline_run_id",
+    "input",
+    "articles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "pipeline_run_id": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "input": {
+      "$ref": "#/$defs/input"
+    },
+    "articles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/article"
+      }
+    }
+  },
+  "$defs": {
+    "input": {
+      "type": "object",
+      "required": [
+        "source_file",
+        "source_format",
+        "csv_to_json_tool"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_file": {
+          "type": "string"
+        },
+        "source_format": {
+          "type": "string",
+          "enum": [
+            "csv",
+            "json"
+          ]
+        },
+        "csv_to_json_tool": {
+          "type": "string"
+        },
+        "encoding": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "row_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "article": {
+      "type": "object",
+      "required": [
+        "article_id",
+        "title",
+        "published_date",
+        "url",
+        "raw_text",
+        "numeric_claim_candidates"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "article_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "published_date": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_text": {
+          "type": "string"
+        },
+        "text_quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "has_full_article": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "has_navigation_noise": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "has_footer_noise": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "quality_note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "numeric_claim_candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/numeric_claim_candidate"
+          }
+        }
+      }
+    },
+    "numeric_claim_candidate": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "claim_original",
+        "claim_sentence_index",
+        "extracted_numbers",
+        "gate_logs",
+        "final_status",
+        "main_claim"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "claim_original": {
+          "type": "string"
+        },
+        "claim_sentence_index": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "claim_context_before": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "claim_context_after": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extracted_numbers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/extracted_number"
+          }
+        },
+        "gate_logs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gate_log"
+          }
+        },
+        "final_status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "needs_review"
+          ]
+        },
+        "failed_gate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "failed_reason_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "main_claim": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/main_claim"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "extracted_number": {
+      "type": "object",
+      "required": [
+        "raw",
+        "normalized_value",
+        "unit",
+        "role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "normalized_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scale": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "role": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "main_value",
+            "comparison_value",
+            "period_value",
+            "rank",
+            "date",
+            "metadata",
+            "unknown",
+            null
+          ]
+        }
+      }
+    },
+    "gate_log": {
+      "type": "object",
+      "required": [
+        "gate_id",
+        "gate_name",
+        "decision",
+        "reason_code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "gate_id": {
+          "type": "string"
+        },
+        "gate_name": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "needs_review"
+          ]
+        },
+        "reason_code": {
+          "type": "string"
+        },
+        "reason_detail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_span": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "normalized_patch": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "main_claim": {
+      "type": "object",
+      "required": [
+        "claim_id",
+        "article_id",
+        "claim_original",
+        "entity",
+        "metric",
+        "value",
+        "time",
+        "region",
+        "comparison",
+        "classification",
+        "source_context",
+        "verification_policy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "article_id": {
+          "type": "string"
+        },
+        "claim_original": {
+          "type": "string"
+        },
+        "entity": {
+          "$ref": "#/$defs/entity"
+        },
+        "metric": {
+          "$ref": "#/$defs/metric"
+        },
+        "value": {
+          "$ref": "#/$defs/value"
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "region": {
+          "$ref": "#/$defs/region"
+        },
+        "comparison": {
+          "$ref": "#/$defs/comparison"
+        },
+        "classification": {
+          "$ref": "#/$defs/classification"
+        },
+        "source_context": {
+          "$ref": "#/$defs/source_context"
+        },
+        "verification_policy": {
+          "$ref": "#/$defs/verification_policy"
+        },
+        "verification_result": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/verification_result"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "raw",
+        "normalized",
+        "entity_type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "normalized": {
+          "type": "string"
+        },
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "country",
+            "region",
+            "industry",
+            "company",
+            "product",
+            "population_group",
+            "institution",
+            "unknown"
+          ]
+        },
+        "entity_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "required": [
+        "raw",
+        "normalized",
+        "metric_type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "normalized": {
+          "type": "string"
+        },
+        "metric_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metric_type": {
+          "type": "string",
+          "enum": [
+            "count",
+            "amount",
+            "rate",
+            "ratio",
+            "index",
+            "rank",
+            "growth_rate"
+          ]
+        }
+      }
+    },
+    "value": {
+      "type": "object",
+      "required": [
+        "raw",
+        "normalized_value",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "normalized_value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "scale": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "precision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "time": {
+      "type": "object",
+      "required": [
+        "raw",
+        "normalized_period",
+        "period_type",
+        "comparison_basis"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "normalized_period": {
+          "type": "string"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": [
+            "day",
+            "month",
+            "quarter",
+            "half_year",
+            "year",
+            "multi_year",
+            "unknown"
+          ]
+        },
+        "comparison_basis": {
+          "type": "string",
+          "enum": [
+            "daily",
+            "monthly",
+            "quarterly",
+            "semiannual",
+            "annual",
+            "cumulative",
+            "point_in_time",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "required": [
+        "raw",
+        "normalized",
+        "region_level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "raw": {
+          "type": "string"
+        },
+        "normalized": {
+          "type": "string"
+        },
+        "region_code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "region_level": {
+          "type": "string",
+          "enum": [
+            "country",
+            "province",
+            "city",
+            "district",
+            "global",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "has_comparison",
+        "comparison_type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "has_comparison": {
+          "type": "boolean"
+        },
+        "comparison_type": {
+          "type": "string",
+          "enum": [
+            "none",
+            "yoy",
+            "mom",
+            "qoq",
+            "historical_max",
+            "historical_min",
+            "ranking",
+            "target_vs_actual",
+            "forecast_revision",
+            "other"
+          ]
+        },
+        "comparison_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "comparison_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comparison_period": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comparison_original": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "required": [
+        "claim_time_type",
+        "measurement_type",
+        "verification_scope"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "claim_time_type": {
+          "type": "string",
+          "enum": [
+            "future_forecast",
+            "current_or_past_event",
+            "past_accumulated"
+          ]
+        },
+        "measurement_type": {
+          "type": "string",
+          "enum": [
+            "statistical_aggregate",
+            "survey_statistic",
+            "administrative_statistic",
+            "forecast_statistic",
+            "single_event_count",
+            "individual_attribute",
+            "transaction_amount",
+            "corporate_reported_metric",
+            "date_or_time",
+            "ranking_without_metric",
+            "unknown"
+          ]
+        },
+        "verification_scope": {
+          "type": "string",
+          "enum": [
+            "domestic_official_statistics",
+            "domestic_public_data",
+            "corporate_disclosure",
+            "not_statistical",
+            "needs_review"
+          ]
+        }
+      }
+    },
+    "source_context": {
+      "type": "object",
+      "required": [
+        "domain",
+        "expected_source_type",
+        "candidate_sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "type": "string",
+          "enum": [
+            "산업",
+            "경제",
+            "무역",
+            "고용",
+            "인구",
+            "부동산",
+            "교통",
+            "보건",
+            "교육",
+            "금융",
+            "기타"
+          ]
+        },
+        "subdomain": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expected_source_type": {
+          "type": "string",
+          "enum": [
+            "government_statistics",
+            "public_institution",
+            "central_bank",
+            "corporate_report",
+            "unknown"
+          ]
+        },
+        "candidate_sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidate_source"
+          }
+        }
+      }
+    },
+    "candidate_source": {
+      "type": "object",
+      "required": [
+        "source_name",
+        "priority"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_name": {
+          "type": "string"
+        },
+        "dataset_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "api_or_url_hint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "verification_policy": {
+      "type": "object",
+      "required": [
+        "tolerance_type",
+        "tolerance_value",
+        "tolerance_unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "tolerance_type": {
+          "type": "string",
+          "enum": [
+            "exact",
+            "rounding",
+            "relative_error",
+            "absolute_error"
+          ]
+        },
+        "tolerance_value": {
+          "type": "number"
+        },
+        "tolerance_unit": {
+          "type": "string"
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "verification_result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "verified",
+            "not_supported",
+            "conflicting",
+            "source_not_found",
+            "needs_review"
+          ]
+        },
+        "matched_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "matched_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "difference": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "within_tolerance": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "verdict": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "supported",
+            "unsupported",
+            "partially_supported",
+            "unverifiable",
+            null
+          ]
+        },
+        "source_used": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

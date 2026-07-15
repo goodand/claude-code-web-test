@@ -1,0 +1,15 @@
+# 절대 커밋 금지 — API 키
+.env
+.env.*
+!.env.example
+
+# 원본 뉴스 데이터 (저작권/용량)
+news_data_clean.json
+news_data.json
+*_GoodCase_*.csv
+
+# 파이썬
+venv/
+__pycache__/
+*.pyc
+.DS_Store

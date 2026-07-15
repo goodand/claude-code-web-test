@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "pipeline_run_id": "run_20260714_162500",
+  "created_at": "2026-07-14T16:25:00+09:00",
+  "input": {
+    "source_file": "news_data_clean.json",
+    "source_format": "json",
+    "csv_to_json_tool": "csvkit-tool",
+    "encoding": "utf-8",
+    "row_count": 1
+  },
+  "articles": [
+    {
+      "article_id": "article_03",
+      "title": "2024년 수출, 6838억달러로 ‘역대 최대’ 경신",
+      "published_date": "2025-01-01",
+      "url": "https://www.chosun.com/economy/industry-company/2025/01/01/2UPTGREAPRAWRG4XUBRMLONSKY",
+      "publisher": null,
+      "section": "economy",
+      "raw_text": "2026년 4월 20일(월) 신문구독 | English | 日本語 | 中文 24 조선경제 오피니언 정치 사회 국제 건강 스포츠 문화·연예 콘텐츠판 땅집고 BEMIL 군사세계 헬스조선 IT조선 조선에듀 어린이조선일보 산&트래블 이코노미조선 신문은 선생님 THE BOUTIQUE 행복플러스 주간조선 여성조선 월간조선 민학수 올댓골프 Topclass Life&Learning English 日本語 中文 검색 2026년 4월 20일(월) 신문구독 | English | 日本語 | 中文 24 신문구독 | English | 日本語 | 中文 조선경제 오피니언 정치 사회 국제 건강 스포츠 문화·연예 콘텐츠판 땅집고 BEMIL 군사세계 헬스조선 IT조선 조선에듀 어린이조선일보 산&트래블 이코노미조선 신문은 선생님 THE BOUTIQUE 행복플러스 주간조선 여성조선 월간조선 민학수 올댓골프 Topclass Life&Learning 콘텐츠판 땅집고 BEMIL 군사세계 헬스조선 IT조선 조선에듀 어린이조선일보 산&트래블 이코노미조선 신문은 선생님 THE BOUTIQUE 행복플러스 주간조선 여성조선 월간조선 민학수 올댓골프 Topclass Life&Learning 땅집고 BEMIL 군사세계 헬스조선 IT조선 조선에듀 어린이조선일보 산&트래블 이코노미조선 신문은 선생님 THE BOUTIQUE 행복플러스 주간조선 여성조선 월간조선 민학수 올댓골프 Topclass Life&Learning 조선경제 산업·재계 2024년 수출, 6838억달러로 '역대 최대' 경신 서유근 기자 입력 2025.01.01. 09:04 업데이트 2025.01.01. 12:17 24 한국의 2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일 산업통상자원부가 밝혔다. 이전 최대 실적은 2022년 기록한 6836억달러인데, 이를 2년 만에 근소하게 경신한 것이다. 이에 따라 2024년 1~9월 기준(WTO)으로 전 세계 수출순위도 2023년 8위에서 두 단계 상승한 6위를 달성했으며, 상위 10대 수출국 중 가장 높은 수출증가율(+9.6%)을 기록했다. 무역수지는 전년 대비 621억 달러 개선된 518억 달러의 흑자를 기록했다. 2022년 당시 수출액은 역대 최대를 기록하면서도 472억달러 적자를 냈던 것과 다른 결과다. 2024년에는 에너지 수입이 감소하면서 전체 수입이 전년 대비 1.6% 감소한 덕에 무역수지가 개선됐다. 이에 2018년(697억 달러 흑자) 이후 최대 흑자를 기록하게 됐다. 지난해 유가가 하향 안정화된 가운데 반도체 등 IT 품목, 선박·자동차 등 주력 품목과 바이오헬스·농수산식품·화장품 등 소비재 품목이 고르게 호조를 보이면서 역대 최대 수출 실적과 무역수지 흑자를 동시에 기록했다. ◇반도체, 자동차가 이끌고 바이오, 농수산, 화장품 등도 고르게 증가 품목별로는 최대 수출품목인 반도체가 43.9% 증가한 1419억 달러를 기록, 2023년 11월 이후 14개월 연속 증가 흐름을 이어가면서 기존 최대 실적인 2022년 1292억 달러를 2년 만에 경신했다. 특히 지난 4분기에는 범용 메모리 가격하락에도 불구하고, DDR5·HBM 등 고부가 품목을 중심으로 수출이 확대되면서 올해 전체적으로 분기별 수출이 우상향했다. 자동차 수출은 하반기 주요 완성차·부품업계 파업 등에 따른 일부 생산 차질 영향으로 전년도와 보합세인 708억 달러(-0.1%)를 기록하였으며, 2년 연속 700억 달러 이상의 호실적을 이어갔다. 선박 수출은 2021년 높은 선가로 수주한 LNG 운반선, 대형 컨테이너선 등 고부가 선박이 본격 수출되면서 두 자릿수(18%) 증가한 256억 달러를 기록했다. 석유화학 수출은 480억 달러로, 하반기 유가 하락에 따른 수출단가 하락에도 불구하고 수출물량이 확대되면서 5% 증가했다. 바이오헬스 수출은 바이오시밀러 등 의약품을 중심으로 전년 대비 13.1% 증가한 151억 달러를 기록했으며, 전 세계적으로 K푸드, K뷰티 선호가 확대되면서 농수산식품 수출은 117억 달러(7.6%), 화장품 수출(102억 달러, +20.6%)은 처음으로 100억 달러를 돌파하면서 역대 최대 수출실적을 경신했다. ◇12월 수출 6.6% 늘어난 614억달러...수출 증가율 5개월 만에 반등 한편 이날 동시에 발표된 지난 12월 수출액은 614억달러로 전년 동월 대비 6.6% 증가했다. 15개월 연속 플러스 흐름을 이어간 것이다. 특히 감소 추세를 보이던 수출 증가율이 5개월 만에 반등에 성공했다. 전년 대비 월간 수출 증가율은 8월(11%), 9월(7.5%), 10월(4.6%), 11월(1.4%)로 계속 감소 중이었으나, 12월에 6.6%로 반등에 성공한 것이다. 12월 수출도 한국의 최대 수출 품목인 반도체가 31.5% 증가한 145억 달러를 기록하며 호실적을 이끌었다.",
+      "numeric_claim_candidates": [
+        {
+          "claim_id": "article_03_claim_01",
+          "claim_original": "한국의 2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일 산업통상자원부가 밝혔다.",
+          "claim_sentence_index": 2,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_02",
+          "claim_original": "이전 최대 실적은 2022년 기록한 6836억달러인데, 이를 2년 만에 근소하게 경신한 것이다.",
+          "claim_sentence_index": 3,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_03",
+          "claim_original": "2024년 1~9월 기준(WTO)으로 전 세계 수출순위도 2023년 8위에서 두 단계 상승한 6위를 달성했으며, 상위 10대 수출국 중 가장 높은 수출증가율(+9.6%)을 기록했다.",
+          "claim_sentence_index": 4,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_04",
+          "claim_original": "무역수지는 전년 대비 621억 달러 개선된 518억 달러의 흑자를 기록했다.",
+          "claim_sentence_index": 5,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_05",
+          "claim_original": "품목별로는 최대 수출품목인 반도체가 43.9% 증가한 1419억 달러를 기록했다.",
+          "claim_sentence_index": 10,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        },
+        {
+          "claim_id": "article_03_claim_06",
+          "claim_original": "이날 발표된 지난 12월 수출액은 614억달러로 전년 동월 대비 6.6% 증가했다.",
+          "claim_sentence_index": 16,
+          "claim_context_before": null,
+          "claim_context_after": null,
+          "extracted_numbers": [],
+          "gate_logs": [],
+          "final_status": "needs_review",
+          "failed_gate": null,
+          "failed_reason_code": null,
+          "main_claim": null
+        }
+      ]
+    }
+  ]
+}
