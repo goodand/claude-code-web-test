@@ -81,6 +81,17 @@ _original_build_main_claim_for_passed = legacy.build_main_claim_for_passed
 
 def run_gates_for_claim(client, article, claim):
     result = _original_run_gates_for_claim(client, article, claim)
+
+    # 각 호출은 GATES 순서대로 수행되므로 모델이 잘못 돌려준 ID/이름은 코드 값으로 고정한다.
+    for gate, log in zip(GATES, result.get("gate_logs", [])):
+        log["gate_id"] = gate["gate_id"]
+        log["gate_name"] = gate["gate_name"]
+
+    blocked = next(
+        (log for log in result.get("gate_logs", []) if log.get("decision") != "pass"),
+        None,
+    )
+    result["failed_gate"] = blocked.get("gate_id") if blocked else None
     result["judgment_type"] = judgment_type_for_status(result.get("final_status"))
     return result
 
