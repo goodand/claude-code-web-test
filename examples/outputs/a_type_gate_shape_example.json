@@ -1,0 +1,25 @@
+{
+  "description": "A형 5-Gate 출력 형태 예시. 실제 LLM 재실행 결과가 아닌 정적 schema fixture다.",
+  "claim_id": "example_claim_001",
+  "claim_original": "한국의 2024년 수출은 6838억 달러로 역대 최대였다.",
+  "extracted_numbers": [
+    {
+      "raw": "6838억 달러",
+      "normalized_value": 683800000000,
+      "unit": "USD",
+      "scale": 100000000,
+      "role": "main_value"
+    }
+  ],
+  "gate_logs": [
+    {"gate_id": "G010", "decision": "pass", "reason_code": "NUMERIC_CLAIM"},
+    {"gate_id": "G020", "decision": "pass", "reason_code": "VALUE_NORMALIZED"},
+    {"gate_id": "G030", "decision": "pass", "reason_code": "STATISTICAL_CLAIM"},
+    {"gate_id": "G040", "decision": "pass", "reason_code": "QUERY_DIMENSIONS_COMPLETE"},
+    {"gate_id": "G050", "decision": "pass", "reason_code": "MAIN_CLAIM_STRUCTURABLE"}
+  ],
+  "final_status": "passed",
+  "judgment_type": null,
+  "failed_gate": null,
+  "main_claim": "생략"
+}
