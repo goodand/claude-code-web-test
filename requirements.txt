@@ -3,3 +3,4 @@ python-dotenv
 jsonschema
 langgraph
 langchain-google-genai
+pytest
