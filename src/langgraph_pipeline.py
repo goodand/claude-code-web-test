@@ -147,14 +147,31 @@ def make_run_gates(llm: ChatGoogleGenerativeAI):
         result = model.invoke([("system", SYSTEM_GATES), ("human", prompt)])
 
         logs = result.get("gate_logs") or []
+        expected_ids = [gate["gate_id"] for gate in GATES]
+        actual_ids = [log.get("gate_id") for log in logs]
+        valid_prefix = actual_ids == expected_ids[: len(actual_ids)]
         blocked = next((log for log in logs if log.get("decision") != "pass"), None)
         final_status = result.get("final_status", "needs_review")
+        failed_gate: Optional[str] = None
 
-        # 모델이 blocked log와 final_status를 모순되게 반환해도 코드 쪽에서 일관성을 보장한다.
-        if blocked:
+        # 모델이 Gate 순서나 final_status를 모순되게 반환해도 코드 쪽에서 일관성을 보장한다.
+        if not valid_prefix or len(logs) > len(GATES):
+            final_status = "needs_review"
+            mismatch_index = next(
+                (
+                    index
+                    for index, gate_id in enumerate(actual_ids)
+                    if index >= len(expected_ids) or gate_id != expected_ids[index]
+                ),
+                min(len(logs), len(expected_ids) - 1),
+            )
+            failed_gate = expected_ids[mismatch_index]
+        elif blocked:
             final_status = "failed" if blocked.get("decision") == "fail" else "needs_review"
+            failed_gate = blocked.get("gate_id")
         elif len(logs) != len(GATES):
             final_status = "needs_review"
+            failed_gate = expected_ids[len(logs)]
         else:
             final_status = "passed"
 
@@ -163,7 +180,7 @@ def make_run_gates(llm: ChatGoogleGenerativeAI):
             "extracted_numbers": result.get("extracted_numbers") or [],
             "final_status": final_status,
             "judgment_type": judgment_type_for_status(final_status),
-            "failed_gate": blocked["gate_id"] if blocked else None,
+            "failed_gate": failed_gate,
         }
 
     return run_gates
