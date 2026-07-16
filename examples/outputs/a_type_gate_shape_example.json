@@ -21,5 +21,81 @@
   "final_status": "passed",
   "judgment_type": null,
   "failed_gate": null,
-  "main_claim": "생략"
+  "main_claim": {
+    "claim_id": "example_claim_001",
+    "article_id": "example_article_001",
+    "claim_original": "한국의 2024년 수출은 6838억 달러로 역대 최대였다.",
+    "entity": {
+      "raw": "한국",
+      "normalized": "대한민국",
+      "entity_type": "country",
+      "entity_code": "KOR"
+    },
+    "metric": {
+      "raw": "수출",
+      "normalized": "수출액",
+      "metric_code": null,
+      "metric_type": "amount"
+    },
+    "value": {
+      "raw": "6838억 달러",
+      "normalized_value": 683800000000,
+      "unit": "USD",
+      "scale": 100000000,
+      "precision": "rounded"
+    },
+    "time": {
+      "raw": "2024년",
+      "normalized_period": "2024",
+      "period_type": "year",
+      "comparison_basis": "annual"
+    },
+    "region": {
+      "raw": "한국",
+      "normalized": "대한민국",
+      "region_code": "KOR",
+      "region_level": "country"
+    },
+    "comparison": {
+      "has_comparison": true,
+      "comparison_type": "historical_max",
+      "comparison_value": null,
+      "comparison_unit": null,
+      "comparison_period": null,
+      "comparison_original": "역대 최대"
+    },
+    "classification": {
+      "claim_time_type": "current_or_past_event",
+      "measurement_type": "administrative_statistic",
+      "verification_scope": "domestic_official_statistics"
+    },
+    "source_context": {
+      "domain": "무역",
+      "subdomain": "수출",
+      "expected_source_type": "government_statistics",
+      "candidate_sources": [
+        {
+          "source_name": "관세청",
+          "dataset_name": null,
+          "api_or_url_hint": null,
+          "priority": 1
+        }
+      ]
+    },
+    "verification_policy": {
+      "tolerance_type": "rounding",
+      "tolerance_value": 0.5,
+      "tolerance_unit": "억 USD",
+      "reason": "기사 수치가 억 달러 단위로 반올림됨"
+    },
+    "verification_result": {
+      "status": "not_started",
+      "matched_value": null,
+      "matched_unit": null,
+      "difference": null,
+      "within_tolerance": null,
+      "verdict": null,
+      "source_used": null
+    }
+  }
 }
