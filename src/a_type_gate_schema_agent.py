@@ -26,6 +26,7 @@ from gate_policy import (
 
 MAIN_CLAIM_SCHEMA = _legacy.MAIN_CLAIM_SCHEMA
 SYSTEM_GATE = f"{_legacy.SYSTEM_GATE}\n\n{SYSTEM_SCOPE_APPENDIX}"
+_original_build_gate_prompt = _legacy.build_gate_prompt
 
 
 def build_gate_prompt(
@@ -35,7 +36,7 @@ def build_gate_prompt(
     previous_logs: List[Dict[str, Any]],
 ) -> str:
     """기존 출력 형식을 유지하면서 A형 전용 판정 규칙으로 교체한다."""
-    payload = json.loads(_legacy.build_gate_prompt(article, claim, gate, previous_logs))
+    payload = json.loads(_original_build_gate_prompt(article, claim, gate, previous_logs))
     payload["judgment_scope"] = {
         "gate_scope": "A",
         "A_type": "주장 자체가 수치형 검증에 부적합한 경우",
