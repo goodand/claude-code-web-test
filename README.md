@@ -1,118 +1,195 @@
-# 뉴스 수치 주장 검증 파이프라인 (Numeric Claim Verification)
+# 뉴스 수치 주장 검증 파이프라인
 
-한국어 뉴스 본문에서 **수치가 포함된 주장 문장**을 골라, LLM Gate 시퀀스를 통과시키고,
-기계가 조회 가능한 `main_claim` 스키마로 정규화하는 파이프라인이다.
-정규화된 주장은 이후 KOSIS(국가통계포털) 공식 통계와 대조해 사실 여부를 검증하도록 설계됐다.
+한국어 뉴스에서 **수치가 포함된 주장 문장**을 골라 구조화하고, 후단의 공식 통계 조회가 사용할 수 있는 `main_claim`으로 정규화하는 파이프라인이다.
 
-이 저장소는 **KOSIS 대조 직전까지 실제로 성공한 케이스**와, 그 결과를 재현하는 코드를 담는다.
+현재 구현 범위는 다음과 같다.
 
-## 역할 분담
+1. 사람이거나 별도 LLM이 수치 주장 후보 문장을 고른다.
+2. A형 Gate가 주장 자체의 수치형 검증 가능성을 판정한다.
+3. Gate를 통과한 주장을 `main_claim`으로 정규화한다.
+4. KOSIS API/DB 대조는 후단 단계로 분리한다.
 
-| 단계 | 담당 | 하는 일 |
-|---|---|---|
-| 문장 선별 | 사람/LLM(판단) | 본문을 읽고 검증 가능한 수치 주장만 고른다. 네비게이션·타임스탬프는 버린다. |
-| 수치 추출·정규화 | Gate LLM | `6838억 달러 → 683800000000 USD` 처럼 단위 배수를 적용해 정규화한다. |
-| Gate 검증 | Gate LLM | Gate 관문을 순서대로 통과시킨다. |
-| 스키마 고정 | Gate LLM | entity·metric·value·time·region 등 `main_claim` 필드를 채운다. |
-| 통계 대조 | (예정) KOSIS | `verification_result`를 채운다. **아직 미연결.** |
+## 판단불가 분류
 
-핵심 설계 원칙: **문장을 고르는 판단**과 **수치를 다루는 정규화**를 분리한다.
-사람/LLM은 "이 문장이 검증할 만한 주장인가"만 판단하고, 수치 추출은 Gate LLM에 위임한다.
+### A형: 주장 자체가 수치형 검증에 부적합
 
-## Gate 구성 (현재 스냅샷 — 개수·경계는 조정될 수 있음)
+Gate가 담당한다.
 
-각 Gate는 앞 Gate를 통과한 주장에만 순서대로 적용된다. 아래는 현재 목록이며
-앞으로 통합·축소될 수 있다. 구조는 특정 개수에 의존하지 않는다.
+예:
+
+- 검증할 수치가 없는 문장
+- 날짜·전화번호·URL 같은 메타데이터
+- 단위나 주값을 정규화할 수 없는 수치
+- 단일 사고 피해자 수, 개인 속성, 단일 계약 금액
+- 기간이나 지표가 빠져 조회 조건을 구성할 수 없는 주장
+- 비교 기준이 모호해 하나의 `main_claim`으로 고정할 수 없는 주장
+
+### B형: KOSIS API/DB만으로 자료를 찾지 못함
+
+Gate가 담당하지 않는다.
+
+주장 자체가 구조적으로 검증 가능하면 Gate를 통과시킨다. 이후 KOSIS 조회 단계에서 데이터셋 미발견, 소스 범위 밖, API 조회 실패 등을 B형으로 분류한다.
+
+핵심 원칙:
+
+> Gate는 “이 주장이 검증 가능한 형태인가”만 본다.  
+> KOSIS에서 실제 자료를 찾을 수 있는지는 후단 조회 단계가 본다.
+
+## A형 전용 5개 Gate
 
 | Gate | 이름 | 통과 조건 |
 |---|---|---|
-| G010 | 수치 포함 여부 | 검증 대상 수치 표현이 있다 |
-| G020 | 주장성 여부 | 메타데이터가 아닌 사실 주장이다 |
-| G030 | 수치 정규화 가능 여부 | value·unit·scale로 구조화 가능하다 |
-| G040 | 통계 정보 여부 | 반복 측정 가능한 통계 지표다 |
-| G050 | 국내 범위 여부 | 대한민국/국내 통계 범위다 |
-| G060 | 국내 통계 출처 매핑 | 국내 공식 출처 후보를 제안할 수 있다 |
-| G070 | 기간·지역·지표 완전성 | 조회 조건을 구성할 수 있다 |
-| G080 | 비교 기준 검증 가능 여부 | "역대 최대" 등 비교를 구조화할 수 있다 |
-| G090 | 최종 schema 고정 가능 여부 | main_claim으로 변환할 수 있다 |
+| G010 | 수치형 주장 여부 | 검증 대상 수치가 포함된 사실 주장이다 |
+| G020 | 수치 정규화 가능 여부 | 주값을 `normalized_value`, `unit`, `scale`로 구조화할 수 있다 |
+| G030 | 통계적 검증 대상 여부 | 반복 측정 또는 공식 자료 대조가 가능한 통계형 주장이다 |
+| G040 | 조회 조건 구조화 가능 여부 | 대상·지표·값·기간과 필요한 지역 조건을 구조화할 수 있다 |
+| G050 | 비교 및 최종 스키마 구조화 가능 여부 | 비교 기준을 포함해 `main_claim` 핵심 의미 필드를 고정할 수 있다 |
 
-식별자를 십 단위(G010, G020 …)로 매긴 것은 사이에 Gate를 끼우거나 빼도
-나머지 번호가 흔들리지 않게 하기 위한 것이다.
+기존 Gate의 의미는 다음과 같이 흡수됐다.
 
-## 두 가지 실행 방식
+| 기존 의미 | 새 위치 |
+|---|---|
+| 수치 포함 + 주장성 | G010 |
+| 수치 정규화 | G020 |
+| 통계 정보 여부 | G030 |
+| 국내 범위 | G040에서 지역/범위 메타데이터로 구조화하되 통과 조건으로 사용하지 않음 |
+| 공식 출처 후보 | `main_claim.source_context.candidate_sources`에 검색 후보로 유지 |
+| 기간·지역·지표 완전성 | G040 |
+| 비교 기준 + 최종 schema 고정 | G050 |
 
-### 1. 순차 Gate 러너 (`src/clova_gate_schema_agent.py`)
-Gate를 하나씩 개별 호출로 순서대로 평가한다. CLOVA(HCX-007)와 Gemini를 모두 지원한다.
-정확하지만 Gate마다 호출이 발생해 느리고 무료 티어 한도에 취약하다.
+`candidate_sources`는 실제 매칭 완료 출처가 아니라 **후단 검색 후보**다. 후보를 확정하지 못했다는 이유만으로 Gate에서 fail 처리하지 않는다.
 
-### 2. LangGraph 최소 버전 (`src/langgraph_pipeline.py`)
-Gate 시퀀스를 **한 번의 호출**로 일괄 평가한다. 호출 수를 크게 줄여 빠르며
-무료 티어에서도 돌아간다. (구체적 속도 비교는 아래 "성공 사례와 측정" 참고)
+## 실행 방식
 
+### 1. 순차 A형 Gate 러너
+
+`src/a_type_gate_schema_agent.py`가 권장 entrypoint다. 기존 LLM 클라이언트와 schema 검증/repair 로직을 재사용하면서 Gate 정책만 A형 5개로 교체한다.
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env
+
+python src/a_type_gate_schema_agent.py \
+  --provider gemini \
+  --input gate_input.json \
+  --output result.json \
+  --limit 1
 ```
+
+기존 `src/clova_gate_schema_agent.py`는 최초 9-Gate 실험 재현용 레거시 구현으로 남겨 둔다.
+
+### 2. LangGraph 일괄 평가
+
+```bash
+python src/langgraph_pipeline.py \
+  --input gate_input.json \
+  --output result.json \
+  --limit 1
+```
+
+그래프:
+
+```text
 START ──▶ run_gates ──(passed)──▶ build_main_claim ──▶ END
                │
                └──(failed / needs_review)────────────▶ END
 ```
 
-## 파이프라인 실행
+## 출력 상태
 
-```bash
-pip install -r requirements.txt
-cp .env.example .env   # 각 API 키를 채운다
+Gate 결과는 기존 호환 상태와 A/B 구분을 함께 저장한다.
 
-# 1) 본문을 문장 단위로 꺼낸다 (판단 없이 번호만 붙임)
-python src/emit_article.py --index 2
-
-# 2) 사람/LLM이 고른 문장을 Gate 입력 스키마로 포장한다
-#    (선별 예시: examples/inputs/selection_article_03.json)
-python src/pack_claims.py --selection selection.json --output gate_input.json
-
-# 3-a) LangGraph로 검증 (빠름, 권장)
-python src/langgraph_pipeline.py --input gate_input.json --output result.json --limit 1
-
-# 3-b) 또는 순차 Gate 러너
-python src/clova_gate_schema_agent.py --provider gemini --input gate_input.json --output result.json --limit 1
+```json
+{
+  "final_status": "failed",
+  "judgment_type": "A",
+  "failed_gate": "G030",
+  "failed_reason_code": "SINGLE_EVENT_COUNT",
+  "main_claim": null
+}
 ```
 
-## 성공 사례와 측정
+모든 Gate를 통과한 경우:
 
-`examples/outputs/`에 KOSIS 대조 직전까지 완주한 실제 결과가 있다.
+```json
+{
+  "final_status": "passed",
+  "judgment_type": null,
+  "failed_gate": null
+}
+```
 
-- `langgraph_success.json` — LangGraph 버전
-- `gemini_direct_success.json` — 순차 Gate 러너 + Gemini
+향후 KOSIS 조회 단계에서는 `verification_result`에 B형 상태를 추가한다.
+
+예정 예시:
+
+- `not_found`
+- `source_unavailable`
+- `query_failed`
+- `needs_review`
+
+## 입력 준비
+
+```bash
+# 기사 본문을 문장 단위로 출력
+python src/emit_article.py --index 2
+
+# 선별된 문장을 Gate 입력 형식으로 포장
+python src/pack_claims.py \
+  --selection selection.json \
+  --output gate_input.json
+```
+
+## 기존 성공 사례
+
+`examples/outputs/`의 파일은 최초 9-Gate 실험 당시 생성한 스냅샷이다.
 
 대상 주장:
 
 > 한국의 2024년 수출이 6838억 달러를 기록해 역대 최대실적을 달성했다고 1일 산업통상자원부가 밝혔다.
 
-결과: **모든 Gate 통과**, `extracted_numbers` 정규화 완료, `main_claim` 필드 전부 충족, `final_status: passed`.
+정규화 결과의 핵심 값:
 
+```text
+6838억 달러 → 683,800,000,000 USD
+entity: 대한민국/KOR
+metric: 수출액/amount
+comparison: historical_max
 ```
-6838억 달러 → 683,800,000,000 USD (scale=1억)
-entity: 대한민국/KOR   metric: 수출액/amount   comparison: historical_max
+
+새 5-Gate 정책으로 다시 실행하면 Gate 로그 개수와 ID는 달라지지만 `main_claim`의 핵심 의미는 유지돼야 한다.
+
+## 테스트
+
+```bash
+pytest -q
 ```
 
-**측정 메모 (이 실험 한정 수치):**
+현재 정책 테스트는 다음을 확인한다.
 
-- 문장 선별 방식 비교 — 정규식 선별은 Gate 평균 통과 1.8/9·최종 통과 0건이었고,
-  LLM 선별은 평균 7.5/9로 올라 6건 중 3건이 전체 Gate를 통과했다.
-- 실행 방식 비교 — 동일 주장 기준 순차 러너 약 64초 → LangGraph 약 7초.
-
-`verification_result.status`는 `not_started` — KOSIS 대조가 붙을 자리다.
-(참고: 관세청 KOSIS 실제값은 683,609,488천불 = 6,836.09억 달러로,
-기사값 6838억과 0.028% 차이라 허용오차를 넘긴다. 즉 붙이면 이 주장은 **불일치**로 잡힌다.)
+- Gate가 정확히 G010~G050의 5개인지
+- KOSIS 데이터 미발견 가능성이 Gate fail 사유가 아닌지
+- 국내·해외 여부 자체가 G040 통과 조건이 아닌지
+- Gate 비통과 결과만 `judgment_type: A`로 표시되는지
 
 ## 디렉토리
 
-```
-src/       파이프라인 코드
-schema/    main_claim / 출력 JSON 스키마
-examples/  재현용 입력과 성공 산출물
+```text
+src/
+  gate_policy.py                 A형 5-Gate 정의와 공통 규칙
+  a_type_gate_schema_agent.py    순차 A형 Gate 러너
+  langgraph_pipeline.py          A형 Gate 일괄 평가
+  clova_gate_schema_agent.py     최초 9-Gate 레거시 구현
+  emit_article.py
+  pack_claims.py
+  kosis_wrapper.py
+schema/
+examples/
+tests/
 ```
 
 ## 주의
 
-- `.env`(API 키)와 원본 뉴스 데이터는 커밋하지 않는다. `.gitignore` 참고.
-- Gemini 무료 티어는 모델·프로젝트당 하루 요청 한도가 있다(예: `gemini-2.5-flash` 20회/일).
-  대량 처리는 유료 결제 또는 CLOVA 사용을 권장한다.
+- `.env`와 실제 API 키는 커밋하지 않는다.
+- 원본 뉴스 데이터는 저장소에 커밋하지 않는다.
+- Gate 통과는 실제 통계값 일치나 KOSIS 데이터 존재를 의미하지 않는다.
