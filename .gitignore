@@ -1,4 +1,4 @@
-# 절대 커밋 금지 — API 키
+# API 키 — 절대 커밋 금지
 .env
 .env.*
 !.env.example
@@ -8,8 +8,31 @@ news_data_clean.json
 news_data.json
 *_GoodCase_*.csv
 
-# 파이썬
+# Python
 venv/
 __pycache__/
 *.pyc
+
+# Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
 .DS_Store
+Thumbs.db
+
+# Secrets
+*.key
+*.pem
